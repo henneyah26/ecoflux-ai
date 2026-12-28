@@ -1,0 +1,13 @@
+Ecoflux AI Dashboard
+|
+|-- app.py                    # Application Streamlit multipage (dashboard + IA demo)
+|-- dataset.csv               # Dataset SYNTHETIQUE de démonstration (1 120 lignes)
+|-- requirements.txt          # Dépendances Python
+|-- README.md                 # Installation, lancement, limites et intégration future
+|-- PROMPT_ENGINEERING.md     # Prompt amélioré réutilisable pour faire évoluer l'application
+|-- generate_dataset.py      # Générateur reproductible du dataset simulé
+|-- .gitignore                # Fichiers à exclure de Git
+`-- .streamlit/
+    `-- config.toml           # Thème sombre Ecoflux
+
+Commande de lancement : streamlit run app.py

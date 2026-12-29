@@ -23,7 +23,7 @@ def _resume(data):
 
 
 def liste_experiences(data):
-    return sorted(data["experiment_id"].unique().tolist())
+    return _resume(data).round(2).reset_index().to_dict("records")
 
 
 def detail_experience(data, experiment_id):
@@ -41,7 +41,8 @@ def comparer_adsorbants(data):
 
 
 TOOLS = {
-    "liste_experiences": (liste_experiences, "Liste les identifiants d'expérience.", {}),
+    "liste_experiences": (liste_experiences, "Résumé de TOUTES les expériences (percée, CO2 capté, récupération). "
+                          "À utiliser pour les classements, maximums et minimums.", {}),
     "detail_experience": (detail_experience, "Résumé et dernière mesure d'une expérience.",
                           {"experiment_id": {"type": "string", "description": "ex. EXP-001"}}),
     "comparer_adsorbants": (comparer_adsorbants,

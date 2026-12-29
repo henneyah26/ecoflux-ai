@@ -18,6 +18,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
 from cloud_obs import get_data_path
+from agent import config as agent_config, render_agent
 
 try:
     from xgboost import XGBRegressor
@@ -558,6 +559,10 @@ def page_assistant() -> None:
         no_data_message()
         return
     page_header("Aide à la décision", "Ecoflux Assistant", "Une démonstration locale de réponses basées sur les indicateurs du dataset et le modèle prédictif.")
+    cfg = agent_config()
+    if cfg:
+        render_agent(cfg, data)
+        return
     st.markdown("<div class='ef-banner'><b>ASSISTANT DE DÉMONSTRATION :</b> cet espace utilise des règles locales et le modèle de démonstration. Il n'est pas encore connecté à un LLM ni à un AI Agent Huawei Cloud.</div>", unsafe_allow_html=True)
     questions = [
         "Quel est l'état de la dernière mesure ?",
